@@ -15,5 +15,5 @@
 # 代码分支上的本文件不再读取。sync-config 分支或文件缺失 → 按 disable 处理（不报错）。
 github:
   state: enable   # enable / suspend / disable / remove；默认 disable（等同 suspend）
-  private: true    # GitHub 云端仓库可见性（创建时生效，之后每次收敛也生效）；默认 true
+  private: false   # GitHub 云端仓库可见性（创建时生效，之后每次收敛也生效）；默认 true
   default_branch: main  # 可选；同时设置 Gitea 与 GitHub 云端仓库默认分支（未配置则不改动）
