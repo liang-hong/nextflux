@@ -320,6 +320,8 @@ export default {
       sortByPublishDate: "By publish date",
       sortByCreateDate: "By create date",
       markAsReadOnScroll: "Mark as read on scroll",
+      markAsReadOnOpen: "Mark as read when opening an article",
+      markAsReadOnOpenDescription: "When off, only the manual mark-as-read action changes the status",
       showUnreadByDefault: "Show unread articles by default",
       showUnreadByDefaultDescription:
         "Refresh the page for changes to take effect",

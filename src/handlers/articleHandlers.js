@@ -8,6 +8,7 @@ import {
   loadingOriginContent,
 } from "../stores/articlesStore.js";
 import minifluxAPI from "@/api/miniflux";
+import { settingsState } from "../stores/settingsStore.js";
 import { reportError } from "@/lib/errors.js";
 
 // 处理文章状态更新
@@ -17,6 +18,13 @@ export const handleMarkStatus = async (article) => {
   } catch (err) {
     reportError(err, "article.updateStatus");
   }
+};
+
+// 打开文章时按设置决定是否自动标记已读
+export const markOpenedArticleAsRead = async (article) => {
+  if (!article || article.status === "read") return;
+  if (!settingsState.get().markAsReadOnOpen) return;
+  await handleMarkStatus(article);
 };
 
 // 处理文章星标状态更新

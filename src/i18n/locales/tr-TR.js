@@ -319,6 +319,8 @@ export default {
       sortByPublishDate: "Yayınlanma tarihine göre",
       sortByCreateDate: "Oluşturma tarihine göre",
       markAsReadOnScroll: "Kaydırırken okundu olarak işaretle",
+      markAsReadOnOpen: "Makale açıldığında okundu olarak işaretle",
+      markAsReadOnOpenDescription: "Kapalıyken durumu yalnızca elle okundu işaretleme değiştirir",
       showUnreadByDefault: "Varsayılan olarak okunmamış makaleleri göster",
       showUnreadByDefaultDescription:
         "Değişikliklerin geçerli olması için sayfayı yenileyin",

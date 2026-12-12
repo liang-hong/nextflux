@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useStore } from "@nanostores/react";
-import { handleMarkStatus } from "@/handlers/articleHandlers.js";
+import { markOpenedArticleAsRead } from "@/handlers/articleHandlers.js";
 import { activeArticle, filteredArticles } from "@/stores/articlesStore.js";
 import {
   getAdjacentArticle,
@@ -38,7 +38,7 @@ export default function ActionButtons({
   const openArticle = async (target) => {
     if (!target) return;
     navigate(`${basePath === "/" ? "" : basePath}/article/${target.id}`);
-    if (target.status !== "read") await handleMarkStatus(target);
+    await markOpenedArticleAsRead(target);
   };
   return (
     <div

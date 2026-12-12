@@ -19,6 +19,7 @@ import ArticleCardCover from "./ArticleCardCover.jsx";
 import {
   handleMarkStatus,
   handleMarkAboveAsRead,
+  markOpenedArticleAsRead,
 } from "@/handlers/articleHandlers.js";
 import { useEffect, useMemo, useRef } from "react";
 import { useStore } from "@nanostores/react";
@@ -95,9 +96,7 @@ export default function ArticleCard({ article }) {
         ? `/article/${article.id}`
         : `${basePath}/article/${article.id}`;
     navigate(toUrl);
-    if (article.status !== "read") {
-      await handleMarkStatus(article);
-    }
+    await markOpenedArticleAsRead(article);
   };
   const handleClick = () => {
     handleArticleClick(article);

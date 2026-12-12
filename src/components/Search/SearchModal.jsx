@@ -30,7 +30,7 @@ import { settingsState } from "@/stores/settingsStore";
 import { useTranslation } from "react-i18next";
 import { reportError } from "@/lib/errors.js";
 import { filter } from "@/stores/articlesStore.js";
-import { handleMarkStatus } from "@/handlers/articleHandlers";
+import { markOpenedArticleAsRead } from "@/handlers/articleHandlers";
 import { debounce } from "lodash";
 import { ScrollArea } from "@/components/ui/scroll-area.jsx";
 export default function SearchModal() {
@@ -96,9 +96,7 @@ export default function SearchModal() {
   const handleSelect = (item) => {
     if (searchType === "articles") {
       navigate(`/article/${item.id}`);
-      if (item.status !== "read") {
-        handleMarkStatus(item);
-      }
+      markOpenedArticleAsRead(item);
     } else {
       navigate(`/feed/${item.id}`);
     }

@@ -322,6 +322,8 @@ export default {
       sortByPublishDate: "Par date de publication",
       sortByCreateDate: "Par date de création",
       markAsReadOnScroll: "Marquer comme lu lors du défilement",
+      markAsReadOnOpen: "Marquer comme lu à l'ouverture de l'article",
+      markAsReadOnOpenDescription: "Désactivé, seul le marquage manuel change le statut",
       showUnreadByDefault: "Afficher les articles non lus par défaut",
       showUnreadByDefaultDescription:
         "Actualisez la page pour appliquer les modifications",

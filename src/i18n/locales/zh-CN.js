@@ -313,6 +313,8 @@ export default {
       sortByPublishDate: "按发布时间",
       sortByCreateDate: "按创建时间",
       markAsReadOnScroll: "滚动时标记为已读",
+      markAsReadOnOpen: "打开文章时标记为已读",
+      markAsReadOnOpenDescription: "关闭后仅在手动点已读时改变状态",
       showUnreadByDefault: "默认显示未读文章",
       showUnreadByDefaultDescription: "修改后需要刷新页面才能生效",
     },

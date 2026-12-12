@@ -25,6 +25,7 @@ export default function General() {
     sortField,
     showHiddenFeeds,
     markAsReadOnScroll,
+    markAsReadOnOpen,
     syncInterval,
     defaultExpandCategory,
     showUnreadByDefault,
@@ -154,6 +155,18 @@ export default function General() {
           }
           settingName="markAsReadOnScroll"
           settingValue={markAsReadOnScroll}
+        />
+        <Separator />
+        <SwitchItem
+          label={t("settings.general.markAsReadOnOpen")}
+          description={t("settings.general.markAsReadOnOpenDescription")}
+          icon={
+            <SettingIcon variant="red">
+              <CircleCheck />
+            </SettingIcon>
+          }
+          settingName="markAsReadOnOpen"
+          settingValue={markAsReadOnOpen}
         />
       </ItemWrapper>
     </>

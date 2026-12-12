@@ -8,6 +8,7 @@ import {
 } from "@/stores/articlesStore";
 import {
   handleMarkStatus,
+  markOpenedArticleAsRead,
   handleToggleStar,
   handleToggleContent,
 } from "@/handlers/articleHandlers";
@@ -65,15 +66,11 @@ export function useHotkeys() {
             }
             const nextArticle = $articles[0];
             navigate(`${basePath}/article/${nextArticle.id}`);
-            if (nextArticle.status !== "read") {
-              await handleMarkStatus(nextArticle);
-            }
+            await markOpenedArticleAsRead(nextArticle);
           } else if (currentIndex < $articles.length - 1) {
             const nextArticle = $articles[currentIndex + 1];
             navigate(`${basePath}/article/${nextArticle.id}`);
-            if (nextArticle.status !== "read") {
-              await handleMarkStatus(nextArticle);
-            }
+            await markOpenedArticleAsRead(nextArticle);
           }
           break;
 
@@ -81,9 +78,7 @@ export function useHotkeys() {
           if (currentIndex > 0) {
             const prevArticle = $articles[currentIndex - 1];
             navigate(`${basePath}/article/${prevArticle.id}`);
-            if (prevArticle.status !== "read") {
-              await handleMarkStatus(prevArticle);
-            }
+            await markOpenedArticleAsRead(prevArticle);
           }
           break;
 
